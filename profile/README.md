@@ -9,6 +9,8 @@ whether a change to the encoder helps.
 [Download a release](https://github.com/vidiko/vmafx/releases/latest) ·
 [Browse the source](https://github.com/vidiko/vmafx)
 
+**Community:** [Discord](https://discord.gg/xrNmh56vb7)
+
 ## Choose a tool
 
 | Task | Project |
