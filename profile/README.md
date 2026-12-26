@@ -6,7 +6,7 @@
   <img src="vidiko-wide.png" alt="Vidiko: video quality and processing" width="100%">
 </picture>
 
-Vidiko builds tools to measure video quality and to improve encodes.
+Vidiko builds tools to measure video quality and improve encodes, for people who tune encoders or run video pipelines.
 
 [![VMAFx release](https://img.shields.io/github/v/release/vidiko/vmafx?include_prereleases&style=for-the-badge&labelColor=111a35&label=VMAFx)](https://github.com/vidiko/vmafx/releases)
 [![VMAFx checks](https://github.com/vidiko/vmafx/actions/workflows/tests-and-quality-gates.yml/badge.svg)](https://github.com/vidiko/vmafx/actions/workflows/tests-and-quality-gates.yml)
@@ -18,8 +18,6 @@ Vidiko builds tools to measure video quality and to improve encodes.
 [Discord](https://discord.gg/xrNmh56vb7)
 
 </div>
-
-People who tune encoders or run video pipelines use them to test changes.
 
 **Status:** VMAFx, Pelorus and ffmpeg-patches have releases you can use today.
 The other projects are in development or at the design stage.
@@ -39,9 +37,9 @@ The other projects are in development or at the design stage.
 | :--- | :--- | :--- |
 | [VMAFx](https://github.com/vidiko/vmafx) ([docs](https://vmafx.dev/)) | Perceptual video quality scores on CPU and GPU (CUDA, SYCL, HIP, Metal), with GPU results checked against the CPU scores; fork of [Netflix/vmaf](https://github.com/Netflix/vmaf). | released |
 | [Pelorus](https://github.com/vidiko/pelorus) | Vulkan compute filters that prepare frames on the GPU before a hardware encoder. | released |
-| [ffmpeg-patches](https://github.com/vidiko/ffmpeg-patches) | FFmpeg fixes carried until they are upstream. | released |
+| [ffmpeg-patches](https://github.com/vidiko/ffmpeg-patches) | FFmpeg fixes shared by VMAFx and Pelorus; each patch records whether it was sent upstream. | released |
 | [homebrew-tap](https://github.com/vidiko/homebrew-tap) ([docs](https://vidiko.github.io/homebrew-tap/)) | Homebrew tap for VMAFx; no formula in it yet. | in development |
-| [torcul](https://vidiko.github.io/torcul/) | Video encode service that uses VMAFx for quality. | design stage |
+| [torcul](https://vidiko.github.io/torcul/) | Video encode service, planned to choose settings by VMAFx score; today a command-line tool that selects tracks and remuxes. | in development |
 | [alveus](https://vidiko.github.io/alveus/) | Media framework in Rust. | design stage |
 
 ```mermaid
@@ -64,9 +62,9 @@ flowchart LR
   source --> vmafx
   encode --> vmafx
   vmafx --> scores
-  torcul -->|"uses"| vmafx
+  torcul -.->|"planned to use"| vmafx
   pelorus -->|"filters frames before"| encoder
-  patches -->|"sent to"| ffmpeg
+  patches -->|"fixes for"| ffmpeg
 ```
 
 ## Names
