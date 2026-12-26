@@ -1,7 +1,10 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 <div align="center">
 
-<img src="vidiko.svg" alt="Vidiko: video quality and encoding" width="800" />
+<picture>
+  <source media="(max-width: 540px)" srcset="vidiko-phone.png">
+  <img src="vidiko-wide.png" alt="Vidiko: video quality and processing" width="100%">
+</picture>
 
 [![VMAFx release](https://img.shields.io/github/v/release/vidiko/vmafx?include_prereleases&style=for-the-badge&labelColor=111a35&label=VMAFx)](https://github.com/vidiko/vmafx/releases)
 [![Standards: HISS adopted](https://img.shields.io/badge/standards-HISS_adopted-06b6d4?style=for-the-badge&labelColor=111a35)](https://github.com/vidiko/.github/blob/main/AGENTS.md)
@@ -37,7 +40,7 @@ projects are in development or at the design stage.
 | [VMAFx](https://github.com/vidiko/vmafx) ([docs](https://vmafx.dev/)) | Perceptual video quality scores on CPU and GPU (CUDA, SYCL, HIP, Metal), with GPU results checked against the CPU scores; fork of [Netflix/vmaf](https://github.com/Netflix/vmaf). | released |
 | [Pelorus](https://github.com/vidiko/pelorus) | Vulkan compute filters that prepare frames on the GPU before a hardware encoder. | released |
 | [ffmpeg-patches](https://github.com/vidiko/ffmpeg-patches) | FFmpeg fixes carried until they are upstream. | in development |
-| [homebrew-tap](https://github.com/vidiko/homebrew-tap) ([docs](https://vidiko.github.io/homebrew-tap/)) | Homebrew tap; no formula yet, the first arrives with the first final VMAFx release. | in development |
+| [homebrew-tap](https://github.com/vidiko/homebrew-tap) ([docs](https://vidiko.github.io/homebrew-tap/)) | Homebrew tap for VMAFx; no formula in it yet. | in development |
 | [torcul](https://vidiko.github.io/torcul/) | Video encode service that uses VMAFx for quality. | design stage |
 | [alveus](https://vidiko.github.io/alveus/) | Media framework in Rust. | design stage |
 
@@ -71,6 +74,9 @@ flowchart LR
 - **Vidiko** (*vih-DEE-koh*, /vɪˈdiː.koʊ/): from Latin *videre*, to see, with
   the ending *-iko* for a craft: the craft of seeing. The organisation is the
   successor of VMAFx.
+- **Pelorus** (*pih-LOR-us*, /pɪˈlɔːrəs/): the word for a ship's instrument that
+  takes bearings on distant objects, reportedly after the name of Hannibal's
+  pilot.
 - **torcul** (*TOR-kul*): from Latin *torcular*, a wine or oil press.
 - **alveus** (*AL-vee-us*): from Latin *alveus*, a hollow or trough.
 
