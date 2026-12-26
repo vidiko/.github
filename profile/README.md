@@ -6,10 +6,11 @@
   <img src="vidiko-wide.png" alt="Vidiko: video quality and processing" width="100%">
 </picture>
 
-[![VMAFx release](https://img.shields.io/github/v/release/vidiko/vmafx?include_prereleases&style=for-the-badge&labelColor=111a35&label=VMAFx)](https://github.com/vidiko/vmafx/releases)
-[![Standards: HISS adopted](https://img.shields.io/badge/standards-HISS_adopted-06b6d4?style=for-the-badge&labelColor=111a35)](https://github.com/vidiko/.github/blob/main/AGENTS.md)
+Vidiko builds tools to measure video quality and to improve encodes.
 
-**Tools to measure video quality and improve encodes.**
+[![VMAFx release](https://img.shields.io/github/v/release/vidiko/vmafx?include_prereleases&style=for-the-badge&labelColor=111a35&label=VMAFx)](https://github.com/vidiko/vmafx/releases)
+[![VMAFx checks](https://github.com/vidiko/vmafx/actions/workflows/tests-and-quality-gates.yml/badge.svg)](https://github.com/vidiko/vmafx/actions/workflows/tests-and-quality-gates.yml)
+[![Profile licence](https://img.shields.io/badge/profile-EUPL--1.2-3b82f6)](https://github.com/vidiko/.github/blob/main/LICENSE)
 
 [VMAFx docs](https://vmafx.dev/) ·
 [Releases](https://github.com/vidiko/vmafx/releases) ·
@@ -18,11 +19,10 @@
 
 </div>
 
-Vidiko builds tools to measure video quality and to improve encodes.
 People who tune encoders or run video pipelines use them to test changes.
 
-**Status:** VMAFx and Pelorus have releases you can use today. The other
-projects are in development or at the design stage.
+**Status:** VMAFx, Pelorus and ffmpeg-patches have releases you can use today.
+The other projects are in development or at the design stage.
 
 ## Start here
 
@@ -39,7 +39,7 @@ projects are in development or at the design stage.
 | :--- | :--- | :--- |
 | [VMAFx](https://github.com/vidiko/vmafx) ([docs](https://vmafx.dev/)) | Perceptual video quality scores on CPU and GPU (CUDA, SYCL, HIP, Metal), with GPU results checked against the CPU scores; fork of [Netflix/vmaf](https://github.com/Netflix/vmaf). | released |
 | [Pelorus](https://github.com/vidiko/pelorus) | Vulkan compute filters that prepare frames on the GPU before a hardware encoder. | released |
-| [ffmpeg-patches](https://github.com/vidiko/ffmpeg-patches) | FFmpeg fixes carried until they are upstream. | in development |
+| [ffmpeg-patches](https://github.com/vidiko/ffmpeg-patches) | FFmpeg fixes carried until they are upstream. | released |
 | [homebrew-tap](https://github.com/vidiko/homebrew-tap) ([docs](https://vidiko.github.io/homebrew-tap/)) | Homebrew tap for VMAFx; no formula in it yet. | in development |
 | [torcul](https://vidiko.github.io/torcul/) | Video encode service that uses VMAFx for quality. | design stage |
 | [alveus](https://vidiko.github.io/alveus/) | Media framework in Rust. | design stage |
@@ -90,3 +90,5 @@ scores. Add a short redistributable sample so others can reproduce it.
 
 Ask questions on [Discord](https://discord.gg/xrNmh56vb7). Each project
 documents its own licence and upstream credits.
+
+[![Standards: HISS adopted](https://img.shields.io/badge/standards-HISS_adopted-06b6d4?style=for-the-badge&labelColor=111a35)](https://github.com/vidiko/.github/blob/main/AGENTS.md)
