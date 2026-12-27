@@ -1,32 +1,92 @@
-![Vidiko — Video quality and encoding](vidiko.svg)
+<!-- markdownlint-disable MD013 MD033 MD041 -->
+<div align="center">
 
-# Vidiko
+<picture>
+  <source media="(max-width: 540px)" srcset="vidiko-phone.png">
+  <img src="vidiko-wide.png" alt="Vidiko: video quality and processing" width="100%">
+</picture>
 
-Compare an encoded video with its source, find where quality drops, and test
-whether a change to the encoder helps.
+Vidiko builds tools to measure video quality and improve encodes, for people who tune encoders or run video pipelines.
 
-**[Start with VMAFx](https://vmafx.dev/)** ·
-[Download a release](https://github.com/vidiko/vmafx/releases/latest) ·
-[Browse the source](https://github.com/vidiko/vmafx)
+[![VMAFx release](https://img.shields.io/github/v/release/vidiko/vmafx?include_prereleases&style=for-the-badge&labelColor=111a35&label=VMAFx)](https://github.com/vidiko/vmafx/releases)
+[![VMAFx checks](https://github.com/vidiko/vmafx/actions/workflows/tests-and-quality-gates.yml/badge.svg)](https://github.com/vidiko/vmafx/actions/workflows/tests-and-quality-gates.yml)
+[![Profile licence](https://img.shields.io/badge/profile-EUPL--1.2-3b82f6)](https://github.com/vidiko/.github/blob/main/LICENSE)
 
-**Community:** [Discord](https://discord.gg/xrNmh56vb7)
+[VMAFx docs](https://vmafx.dev/) ·
+[Releases](https://github.com/vidiko/vmafx/releases) ·
+[VMAFx source](https://github.com/vidiko/vmafx) ·
+[Discord](https://discord.gg/xrNmh56vb7)
 
-## Choose a tool
+</div>
 
-| Task | Project |
-| --- | --- |
-| Measure perceptual quality on CPU or GPU | [VMAFx](https://github.com/vidiko/vmafx) |
-| Filter frames on the GPU before encoding | [Pelorus](https://github.com/vidiko/pelorus) |
-| Explore the design of an encoding service | [torcul](https://vidiko.github.io/torcul/) |
-| Follow the plans for a Rust media framework | [alveus](https://vidiko.github.io/alveus/) |
-| Inspect the fixes carried against FFmpeg | [ffmpeg-patches](https://github.com/vidiko/ffmpeg-patches) |
-| Check available Homebrew formulae | [Homebrew tap](https://github.com/vidiko/homebrew-tap) |
+**Status:** VMAFx, Pelorus and ffmpeg-patches have releases you can use today.
+The other projects are in development or at the design stage.
 
-## Contribute a comparison
+## Start here
 
-When reporting a difference in [VMAFx](https://github.com/vidiko/vmafx/issues),
-include the version, command, CPU or GPU backend, and the scores you expected
-and observed. A short sample you can redistribute helps others reproduce it.
+- Measure perceptual video quality on CPU or GPU:
+  [VMAFx documentation](https://vmafx.dev/)
+- Prepare frames with Vulkan filters before a hardware encoder:
+  [Pelorus](https://github.com/vidiko/pelorus)
+- Download a release to compare an encode with its source:
+  [VMAFx releases](https://github.com/vidiko/vmafx/releases)
 
-Vidiko is the successor to the VMAFx organization. Each project documents
-its own licensing and upstream credits.
+## Projects
+
+| Project | What it does | State |
+| :--- | :--- | :--- |
+| [VMAFx](https://github.com/vidiko/vmafx) ([docs](https://vmafx.dev/)) | Perceptual video quality scores on CPU and GPU (CUDA, SYCL, HIP, Metal), with GPU results checked against the CPU scores; fork of [Netflix/vmaf](https://github.com/Netflix/vmaf). | released |
+| [Pelorus](https://github.com/vidiko/pelorus) | Vulkan compute filters that prepare frames on the GPU before a hardware encoder. | released |
+| [ffmpeg-patches](https://github.com/vidiko/ffmpeg-patches) | FFmpeg fixes shared by VMAFx and Pelorus; each patch records whether it was sent upstream. | released |
+| [homebrew-tap](https://github.com/vidiko/homebrew-tap) ([docs](https://vidiko.github.io/homebrew-tap/)) | Homebrew tap for VMAFx; no formula in it yet. | in development |
+| [torcul](https://vidiko.github.io/torcul/) | Video encode service, planned to choose settings by VMAFx score; today a command-line tool that selects tracks and remuxes. | in development |
+| [alveus](https://vidiko.github.io/alveus/) | Media framework in Rust. | design stage |
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'ui-sans-serif, Segoe UI, Helvetica, Arial, sans-serif', 'fontSize': '15px', 'primaryColor': '#111a35', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#3b82f6', 'lineColor': '#3b82f6', 'edgeLabelBackground': '#111a35', 'tertiaryColor': '#0b1020'}}}%%
+flowchart LR
+  classDef input fill:#0b1020,stroke:#06b6d4,stroke-width:2px,color:#e2e8f0
+  classDef step fill:#111a35,stroke:#3b82f6,stroke-width:2px,color:#e2e8f0
+  classDef decide fill:#111a35,stroke:#8b5cf6,stroke-width:2px,color:#e2e8f0
+
+  source["Source"]:::input
+  encode["Encode"]:::input
+  vmafx["VMAFx<br/>CPU and GPU quality"]:::decide
+  scores["Scores"]:::input
+  torcul["torcul<br/>encode service"]:::step
+  pelorus["Pelorus<br/>Vulkan GPU filters"]:::step
+  encoder["Encoder"]:::input
+  patches["ffmpeg-patches"]:::step
+  ffmpeg["FFmpeg"]:::input
+
+  source --> vmafx
+  encode --> vmafx
+  vmafx --> scores
+  torcul -.->|"planned to use"| vmafx
+  pelorus -->|"filters frames before"| encoder
+  patches -->|"fixes for"| ffmpeg
+```
+
+## Names
+
+- **Vidiko** (*vih-DEE-koh*, /vɪˈdiː.koʊ/): from Latin *videre*, to see, with
+  the ending *-iko* for a craft: the craft of seeing. The organisation is the
+  successor of VMAFx.
+- **Pelorus** (*pih-LOR-us*, /pɪˈlɔːrəs/): the word for a ship's instrument that
+  takes bearings on distant objects, reportedly after the name of Hannibal's
+  pilot.
+- **torcul** (*TOR-kul*): from Latin *torcular*, a wine or oil press.
+- **alveus** (*AL-vee-us*): from Latin *alveus*, a hollow or trough.
+
+## Contribute
+
+To report a difference in [VMAFx](https://github.com/vidiko/vmafx/issues),
+give the version, command, CPU or GPU backend, and expected and observed
+scores. Add a short redistributable sample so others can reproduce it.
+
+## Support and licence
+
+Ask questions on [Discord](https://discord.gg/xrNmh56vb7). Each project
+documents its own licence and upstream credits.
+
+[![Standards: HISS adopted](https://img.shields.io/badge/standards-HISS_adopted-06b6d4?style=for-the-badge&labelColor=111a35)](https://github.com/vidiko/.github/blob/main/AGENTS.md)
