@@ -20,7 +20,7 @@ Vidiko builds tools to measure video quality and improve encodes, for people who
 </div>
 
 **Status:** VMAFx, Pelorus and ffmpeg-patches have releases you can use today.
-The other projects are in development or at the design stage.
+The Homebrew tap also provides VMAFx for macOS and Linux.
 
 ## Start here
 
@@ -33,14 +33,23 @@ The other projects are in development or at the design stage.
 
 ## Projects
 
-| Project | What it does | State |
-| :--- | :--- | :--- |
-| [VMAFx](https://github.com/vidiko/vmafx) ([docs](https://vmafx.dev/)) | Perceptual video quality scores on CPU and GPU (CUDA, SYCL, HIP, Metal), with GPU results checked against the CPU scores; fork of [Netflix/vmaf](https://github.com/Netflix/vmaf). | released |
-| [Pelorus](https://github.com/vidiko/pelorus) | Vulkan compute filters that prepare frames on the GPU before a hardware encoder. | released |
-| [ffmpeg-patches](https://github.com/vidiko/ffmpeg-patches) | FFmpeg fixes shared by VMAFx and Pelorus; each patch records whether it was sent upstream. | released |
-| [homebrew-tap](https://github.com/vidiko/homebrew-tap) ([docs](https://vidiko.github.io/homebrew-tap/)) | Homebrew tap for VMAFx; no formula in it yet. | in development |
-| [torcul](https://vidiko.github.io/torcul/) | Video encode service, planned to choose settings by VMAFx score; today a command-line tool that selects tracks and remuxes. | in development |
-| [alveus](https://vidiko.github.io/alveus/) | Media framework in Rust. | design stage |
+- [**VMAFx**](https://github.com/vidiko/vmafx) ([docs](https://vmafx.dev/)) · *released*<br>
+  Perceptual video quality scores on CPU and GPU (CUDA, SYCL, HIP, Metal), with GPU results checked against the CPU scores; fork of [Netflix/vmaf](https://github.com/Netflix/vmaf).
+
+- [**Pelorus**](https://github.com/vidiko/pelorus) ([docs](https://vidiko.github.io/pelorus/)) · *released*<br>
+  Vulkan compute filters that prepare frames on the GPU before a hardware encoder.
+
+- [**ffmpeg-patches**](https://github.com/vidiko/ffmpeg-patches) ([docs](https://vidiko.github.io/ffmpeg-patches/)) · *released*<br>
+  FFmpeg fixes shared by VMAFx and Pelorus; each patch records whether it was sent upstream.
+
+- [**homebrew-tap**](https://github.com/vidiko/homebrew-tap) ([docs](https://vidiko.github.io/homebrew-tap/)) · *formula available*<br>
+  Install VMAFx with `brew install vidiko/tap/vmafx`.
+
+- [**torcul**](https://vidiko.github.io/torcul/) · *in development*<br>
+  Video encode service, planned to choose settings by VMAFx score; today a command-line tool that selects tracks and remuxes.
+
+- [**alveus**](https://vidiko.github.io/alveus/) · *design stage*<br>
+  Media framework in Rust.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'ui-sans-serif, Segoe UI, Helvetica, Arial, sans-serif', 'fontSize': '15px', 'primaryColor': '#111a35', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#3b82f6', 'lineColor': '#3b82f6', 'edgeLabelBackground': '#111a35', 'tertiaryColor': '#0b1020'}}}%%
